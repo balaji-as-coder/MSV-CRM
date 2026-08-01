@@ -1,0 +1,13 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Flutter: Run MSV CRM",
+            "request": "launch",
+            "type": "dart",
+            "cwd": "${workspaceFolder}/msv_crm_flutter",
+            "program": "${workspaceFolder}/msv_crm_flutter/lib/main.dart",
+            "flutterMode": "debug"
+        }
+    ]
+}

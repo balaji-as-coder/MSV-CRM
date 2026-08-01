@@ -1,0 +1,178 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id               String   @id @default(cuid())
+  name             String
+  email            String   @unique
+  password         String
+  role             String
+  avatar           String?
+  phone            String?
+  department       String?
+  territory        String?
+  status           String   @default("active")
+  dealerId         String?
+  distributorId    String?
+  channelPartnerId String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  leadsAssigned    Lead[]   @relation("AssignedLeads")
+}
+
+model Lead {
+  id               String   @id @default(cuid())
+  name             String
+  email            String?
+  phone            String?
+  source           String?
+  status           String   @default("new")
+  priority         String   @default("medium")
+  assignedTo       String?
+  dealerId         String?
+  distributorId    String?
+  channelPartnerId String?
+  
+  address          String?
+  city             String?
+  state            String?
+  pincode          String?
+  
+  systemSize       String?
+  roofType         String?
+  monthlyBill      String?
+  notes            String?
+  value            Float    @default(0)
+  
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  assignedUser     User?    @relation("AssignedLeads", fields: [assignedTo], references: [id])
+}
+
+model Project {
+  id               String   @id @default(cuid())
+  customerName     String
+  systemSize       String?
+  systemType       String?
+  status           String   @default("lead")
+  progress         Int      @default(0)
+  totalValue       Float    @default(0)
+  address          String?
+  city             String?
+  assignedTech     String?
+  dealerId         String?
+  startDate        DateTime?
+  completionDate   DateTime?
+  
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+// Master Material List
+model Material {
+  id          String   @id @default(cuid())
+  code        String   @unique
+  name        String
+  category    String
+  unit        String   @default("pcs")
+  description String?
+  price       Float    @default(0)
+  
+  boms        BOMItem[]
+  inventory   Inventory[]
+  transactions InventoryTransaction[]
+}
+
+// Bill of Materials templates for system sizes
+model BOM {
+  id          String   @id @default(cuid())
+  systemSize  String   @unique // e.g., "3KW", "4KW", "5KW"
+  items       BOMItem[]
+}
+
+model BOMItem {
+  id          String   @id @default(cuid())
+  bomId       String
+  materialId  String
+  quantity    Float
+  
+  bom         BOM      @relation(fields: [bomId], references: [id])
+  material    Material @relation(fields: [materialId], references: [id])
+
+  @@unique([bomId, materialId])
+}
+
+// Inventory records for different entities
+model Inventory {
+  id          String   @id @default(cuid())
+  materialId  String
+  
+  entityType  String // "COMPANY", "DISTRIBUTOR", "DEALER", "EMPLOYEE", "CHANNEL_PARTNER"
+  entityId    String // ID of the specific entity
+  
+  quantity    Float    @default(0)
+  reservedQty Float    @default(0)
+  minStock    Float    @default(10)
+  
+  material    Material @relation(fields: [materialId], references: [id])
+  
+  @@unique([materialId, entityType, entityId])
+}
+
+// Audit trail for all movements
+model InventoryTransaction {
+  id              String   @id @default(cuid())
+  materialId      String
+  
+  fromEntityType  String?
+  fromEntityId    String?
+  
+  toEntityType    String?
+  toEntityId      String?
+  
+  quantity        Float
+  actionType      String // "TRANSFER", "CONSUMPTION", "RETURN", "RESTOCK", "ADJUSTMENT"
+  
+  projectId       String? // Related installation
+  userId          String // User who made the transaction
+  remarks         String?
+  
+  createdAt       DateTime @default(now())
+  
+  material        Material @relation(fields: [materialId], references: [id])
+}
+
+// Requests for stock
+model StockRequest {
+  id              String   @id @default(cuid())
+  
+  requesterType   String
+  requesterId     String
+  
+  providerType    String
+  providerId      String
+  
+  status          String   @default("PENDING") // PENDING, APPROVED, REJECTED, DISPATCHED, DELIVERED
+  
+  items           StockRequestItem[]
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model StockRequestItem {
+  id              String   @id @default(cuid())
+  requestId       String
+  materialId      String
+  quantity        Float
+  
+  request         StockRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+}

@@ -1,0 +1,10 @@
+{
+  "name": "MSV CRM",
+  "short_name": "MSV CRM",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0ea5e9",
+  "description": "Mirror Solar Vision CRM built with Flutter.",
+  "orientation": "portrait-primary"
+}

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MSV CRM — System Documentation</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px;
+        }
+        h1 { color: #f59e0b; border-bottom: 2px solid #f59e0b; padding-bottom: 10px; }
+        h2 { color: #d97706; margin-top: 30px; }
+        h3 { color: #b45309; }
+        .highlight { background-color: #fef3c7; padding: 2px 4px; border-radius: 4px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #f3f4f6; }
+        .footer { margin-top: 50px; font-size: 0.9em; color: #6b7280; text-align: center; border-top: 1px solid #e5e7eb; padding-top: 20px; }
+        .logo { font-size: 2em; font-weight: bold; color: #f59e0b; text-align: center; margin-bottom: 30px; }
+    </style>
+</head>
+<body>
+    <div class="logo">Mirror Solar Vision (MSV) CRM</div>
+    <h1>System Documentation & Implementation Report</h1>
+    
+    <h2>1. Executive Summary</h2>
+    <p>The <strong>MSV CRM</strong> is a comprehensive, enterprise-grade Customer Relationship Management system built specifically for solar panel installation, maintenance, lead management, and business operations. It utilizes a state-of-the-art Single Page Application (SPA) architecture built with HTML, CSS, and Vanilla JavaScript, leveraging a dynamic mock-database (localStorage) for seamless client-side data operations.</p>
+    
+    <h2>2. Architectural Overview</h2>
+    <p>The system was designed following the custom <strong>5-Portal Architecture</strong> and <strong>Centralized Master Inventory</strong> addendum. It actively scopes data depending on the authenticated user's permissions, ensuring security and organizational hierarchy.</p>
+    
+    <h3>2.1 The 5-Portal System</h3>
+    <table>
+        <tr>
+            <th>Portal / Role</th>
+            <th>Description & Access Level</th>
+        </tr>
+        <tr>
+            <td><strong>Main Admin</strong></td>
+            <td>Global oversight. Full access to all modules, financial reporting, and the complete master inventory pool.</td>
+        </tr>
+        <tr>
+            <td><strong>Employee</strong></td>
+            <td>Internal operations access. Can manage service tickets, document verifications, and general workflow.</td>
+        </tr>
+        <tr>
+            <td><strong>Distributor</strong></td>
+            <td>Regional Hub. Oversees all dealers operating within their assigned territory. Can claim bulk stock from the master pool.</td>
+        </tr>
+        <tr>
+            <td><strong>Dealer</strong></td>
+            <td>Local Frontline. Scoped access restricted to their own assigned leads, projects, and locally claimed inventory.</td>
+        </tr>
+        <tr>
+            <td><strong>Channel Partner</strong></td>
+            <td>Referral network. Access is restricted strictly to tracking submitted referrals and pending commissions.</td>
+        </tr>
+    </table>
+
+    <h2>3. Core Modules & Features</h2>
+    
+    <h3>3.1 Centralized Master Inventory</h3>
+    <p>A unified global inventory system replaces fragmented tracking. It features:</p>
+    <ul>
+        <li><strong>Real-time Stock Claiming:</strong> Partners (Dealers/Distributors) can securely deduct stock from the Admin's global pool and reserve it into their local ledger to prevent double-booking.</li>
+        <li><strong>Low-Stock Alerts:</strong> The dashboard actively monitors stock levels and raises alerts when inventory dips below minimum thresholds.</li>
+    </ul>
+
+    <h3>3.2 Dynamic Data Scoping (Pipelines & Dashboards)</h3>
+    <p>The user interface actively adapts to the logged-in user.</p>
+    <ul>
+        <li><strong>Leads & Projects:</strong> A Dealer will only see records matching their <code>dealerId</code>. A Distributor will see aggregate data for all Dealers in their territory.</li>
+        <li><strong>Module Visibility:</strong> The sidebar navigation intelligently hides restricted modules (e.g., Dealers cannot see the "Distributors" module).</li>
+        <li><strong>Visual Kanban Boards:</strong> Leads can be viewed in a traditional data table or an interactive Kanban board for seamless pipeline management.</li>
+    </ul>
+
+    <h3>3.3 Operational Modules</h3>
+    <p>The CRM comes fully equipped with operations management tools:</p>
+    <ul>
+        <li><strong>Installations & Projects:</strong> Milestone tracking for solar panel setups.</li>
+        <li><strong>Service Tickets:</strong> Post-installation maintenance tracking and resolution timers.</li>
+        <li><strong>Loans & Subsidies:</strong> Financial tracking for customers utilizing government subsidies or solar financing.</li>
+    </ul>
+
+    <h2>4. Technical Stack</h2>
+    <ul>
+        <li><strong>Frontend Structure:</strong> HTML5 & CSS3 with custom CSS Variables for instant Dark/Light mode theme toggling.</li>
+        <li><strong>Logic & Routing:</strong> Vanilla JavaScript (ES6+). Custom router (<code>router.js</code>) injects views into the DOM without page reloads.</li>
+        <li><strong>Database Engine:</strong> <code>mockDatabase.js</code> acting as a wrapper over the browser's <code>localStorage</code> API to simulate real-time CRUD operations.</li>
+        <li><strong>Design System:</strong> Modern aesthetics featuring glassmorphism, dynamic SVG icons, gradient avatars, and micro-animations.</li>
+    </ul>
+
+    <h2>5. Conclusion</h2>
+    <p>The MSV CRM is a robust, scalable, and highly customized platform that fully embodies the Mirror Solar Vision business rules. By implementing the 5-Portal architecture and centralized inventory, MSV is well-positioned to scale its network of dealers and distributors with perfect data integrity and operational oversight.</p>
+
+    <div class="footer">
+        Generated on 2026-07-17 | Anti Gravity Development Team | Mirror Solar Vision Enterprise CRM
+    </div>
+</body>
+</html>
